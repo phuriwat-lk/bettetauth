@@ -1,10 +1,14 @@
-This is a clean [Next.js](https://nextjs.org) starter prepared for studying [`better-auth`](https://www.better-auth.com/).
+This is a clean [Next.js](https://nextjs.org) starter prepared for studying [`better-auth`](https://www.better-auth.com/) with `shadcn/ui`, Prisma, and PostgreSQL.
 
 ## Stack
 
 - Next.js App Router
 - TypeScript
 - Tailwind CSS
+- shadcn/ui
+- Better Auth
+- Prisma
+- PostgreSQL
 - pnpm
 - ESLint
 
@@ -13,7 +17,9 @@ This is a clean [Next.js](https://nextjs.org) starter prepared for studying [`be
 Install dependencies and start the development server:
 
 ```bash
-pnpm install
+Copy-Item .env.example .env
+pnpm prisma generate
+pnpm prisma migrate dev --name init
 pnpm dev
 ```
 
@@ -21,12 +27,12 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Suggested next steps
 
-1. Install `better-auth`
-2. Choose a database adapter
-3. Add auth config and API routes
-4. Build simple sign-in and protected page flows
+1. Set `DATABASE_URL`, `BETTER_AUTH_SECRET`, and app URLs in `.env`
+2. Run `pnpm prisma generate`
+3. Run `pnpm prisma migrate dev --name init`
+4. Build sign-in and protected page flows with Better Auth
 
 ## Notes
 
 - The default `create-next-app` landing page was simplified to keep the project easier to study.
-- Fonts are handled with `next/font`.
+- Better Auth core tables were added to `prisma/schema.prisma` using the documented core schema.
